@@ -2,7 +2,7 @@
 name = "teleplot"
 version = "2026.11.23"
 edition = "2024"
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 license = "Apache-2.0"
 description = "Fast, Grafana-styled dashboards over Elasticsearch that render Kibana exports — one binary"
 repository = "https://github.com/grahambrooks/teleplot"
