@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       es8:
-        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.23
+        image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
         env:
           discovery.type: single-node
           xpack.security.enabled: "false"
