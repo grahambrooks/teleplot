@@ -19,7 +19,8 @@ use crate::spans;
 #[derive(Clone)]
 pub struct Client {
     http: reqwest::Client,
-    base: String,
+    /// Elasticsearch's base URL; `None` for an insight-only client.
+    base: Option<String>,
     /// insight's base URL, for [`Endpoint::Insight`] searches.
     insight: Option<String>,
 }
@@ -60,9 +61,30 @@ impl Client {
         let http = builder.build().map_err(|e| e.to_string())?;
         Ok(Self {
             http,
-            base,
+            base: Some(base),
             insight: None,
         })
+    }
+
+    /// A client with no Elasticsearch, for configs that only chart insight
+    /// series (habit's embedded teleplot). Elasticsearch searches fail, panel
+    /// by panel, with [`NO_ELASTICSEARCH`].
+    pub fn without_elasticsearch() -> Result<Self, String> {
+        let http = reqwest::Client::builder()
+            .connect_timeout(Duration::from_secs(10))
+            .timeout(Duration::from_secs(120))
+            .build()
+            .map_err(|e| e.to_string())?;
+        Ok(Self {
+            http,
+            base: None,
+            insight: None,
+        })
+    }
+
+    /// Elasticsearch's base URL, or why there is none.
+    fn es(&self) -> Result<&str, String> {
+        self.base.as_deref().ok_or_else(|| NO_ELASTICSEARCH.into())
     }
 
     /// Send [`Endpoint::Insight`] searches to this insight server.
@@ -167,8 +189,9 @@ impl Client {
         Ok(series_as_esql(&value))
     }
 
-    pub fn base_url(&self) -> &str {
-        &self.base
+    /// Elasticsearch's base URL, if one is configured.
+    pub fn base_url(&self) -> Option<&str> {
+        self.base.as_deref()
     }
 
     /// Runs searches in one `_msearch` round trip, and ES|QL queries (one
@@ -240,14 +263,15 @@ impl Client {
 
     /// [`Client::esql`], its span labelled with the panel it is for.
     async fn esql_for(&self, body: &Value, panel: Option<&str>) -> Result<Value, String> {
-        let mut span = spans::backend("POST /_query", "POST", host(&self.base).as_deref());
+        let base = self.es()?;
+        let mut span = spans::backend("POST /_query", "POST", host(base).as_deref());
         if let Some(panel) = panel {
             span.attr("panel", panel);
         }
         let response = sent(
             &mut span,
             self.http
-                .post(format!("{}/_query", self.base))
+                .post(format!("{base}/_query"))
                 .json(body)
                 .send()
                 .await,
@@ -271,6 +295,10 @@ impl Client {
         if searches.is_empty() {
             return Ok(Vec::new());
         }
+        let Some(base) = self.base.as_deref() else {
+            // Each search fails on its own, so other panels (insight ones) still render.
+            return Ok(vec![Err(NO_ELASTICSEARCH.into()); searches.len()]);
+        };
         let mut body = String::new();
         for s in searches {
             let header = json!({ "index": s.index, "ignore_unavailable": true, "allow_no_indices": true, "request_cache": true });
@@ -280,11 +308,11 @@ impl Client {
             body.push('\n');
         }
         let url = if filter_path.is_empty() {
-            format!("{}/_msearch", self.base)
+            format!("{base}/_msearch")
         } else {
-            format!("{}/_msearch?filter_path={filter_path}", self.base)
+            format!("{base}/_msearch?filter_path={filter_path}")
         };
-        let mut span = spans::backend("POST /_msearch", "POST", host(&self.base).as_deref());
+        let mut span = spans::backend("POST /_msearch", "POST", host(base).as_deref());
         span.attr("searches", searches.len());
         let response = sent(
             &mut span,
@@ -323,11 +351,11 @@ impl Client {
 
     /// Indices and data streams (hidden ones excluded): name and document count.
     pub async fn indices(&self) -> Result<Vec<(String, u64)>, String> {
+        let base = self.es()?;
         let url = format!(
-            "{}/_cat/indices?format=json&h=index,docs.count&s=index&expand_wildcards=open",
-            self.base
+            "{base}/_cat/indices?format=json&h=index,docs.count&s=index&expand_wildcards=open"
         );
-        let mut span = spans::backend("GET /_cat/indices", "GET", host(&self.base).as_deref());
+        let mut span = spans::backend("GET /_cat/indices", "GET", host(base).as_deref());
         let response = sent(&mut span, self.http.get(url).send().await)
             .map_err(|e| format!("Elasticsearch unreachable: {e}"))?;
         let status = response.status();
@@ -355,17 +383,13 @@ impl Client {
 
     /// The fields of an index pattern and their Elasticsearch types.
     pub async fn field_caps(&self, index: &str) -> Result<Vec<Field>, String> {
+        let base = self.es()?;
         let url = format!(
-            "{}/{}/_field_caps?fields=*&ignore_unavailable=true&allow_no_indices=true",
-            self.base,
+            "{base}/{}/_field_caps?fields=*&ignore_unavailable=true&allow_no_indices=true",
             encode_path(index)
         );
         // Named for the API, not the index pattern in its path.
-        let mut span = spans::backend(
-            "GET /{index}/_field_caps",
-            "GET",
-            host(&self.base).as_deref(),
-        );
+        let mut span = spans::backend("GET /{index}/_field_caps", "GET", host(base).as_deref());
         let response = sent(&mut span, self.http.get(url).send().await)
             .map_err(|e| format!("Elasticsearch unreachable: {e}"))?;
         let status = response.status();
@@ -420,6 +444,10 @@ impl Search {
         self
     }
 }
+
+/// Why an Elasticsearch search failed when teleplot.yaml has no `elasticsearch:`.
+pub const NO_ELASTICSEARCH: &str =
+    "no Elasticsearch configured (teleplot.yaml has no elasticsearch: section)";
 
 /// A backend's host name, for `server.address`: never its path or query.
 fn host(base: &str) -> Option<String> {

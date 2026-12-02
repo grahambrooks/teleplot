@@ -157,9 +157,30 @@ fn mcp_service(
     )
 }
 
+/// Whether this binary embeds the WASM client. Without it the UI renders but
+/// never becomes interactive.
+pub fn client_bundle_present() -> bool {
+    assets::client_bundle_present(OUTPUT_NAME)
+}
+
 /// Serves until Ctrl-C.
 pub async fn serve(addr: SocketAddr, app: Teleplot) -> std::io::Result<()> {
-    if !assets::client_bundle_present(OUTPUT_NAME) {
+    let listener = tokio::net::TcpListener::bind(addr).await?;
+    serve_on(listener, app, async {
+        let _ = tokio::signal::ctrl_c().await;
+    })
+    .await
+}
+
+/// Serves on a listener the caller bound, until `shutdown` completes. For
+/// programs that embed Teleplot beside their own servers (habit does).
+pub async fn serve_on(
+    listener: tokio::net::TcpListener,
+    app: Teleplot,
+    shutdown: impl std::future::Future<Output = ()> + Send + 'static,
+) -> std::io::Result<()> {
+    let addr = listener.local_addr()?;
+    if !client_bundle_present() {
         tracing::warn!(
             "client bundle not found; the UI will not be interactive. \
              Build it with `cargo leptos build` (or use `make dev`)"
@@ -170,7 +191,6 @@ pub async fn serve(addr: SocketAddr, app: Teleplot) -> std::io::Result<()> {
     }
     let app = Arc::new(app);
     app.catalog.clone().watch();
-    let listener = tokio::net::TcpListener::bind(addr).await?;
     if addr.ip().is_loopback() {
         tracing::info!("MCP endpoint at http://{addr}/mcp (agents may save dashboards)");
     } else {
@@ -178,10 +198,8 @@ pub async fn serve(addr: SocketAddr, app: Teleplot) -> std::io::Result<()> {
             "MCP endpoint at http://{addr}/mcp is read-only: Teleplot is not bound to localhost"
         );
     }
-    tracing::info!("Teleplot listening on http://{}", listener.local_addr()?);
+    tracing::info!("Teleplot listening on http://{addr}");
     axum::serve(listener, router(addr, app))
-        .with_graceful_shutdown(async {
-            let _ = tokio::signal::ctrl_c().await;
-        })
+        .with_graceful_shutdown(shutdown)
         .await
 }

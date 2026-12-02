@@ -1,7 +1,7 @@
 //! `teleplot.yaml`.
 //!
 //! ```yaml
-//! elasticsearch:
+//! elasticsearch:                         # optional when insight: is set
 //!   url: https://es.example.com:9200   # or cloud_id: ...
 //!   api_key: ${ES_API_KEY}              # or username / password
 //!   ca_file: /etc/ssl/corp-ca.pem       # optional extra trusted CA
@@ -21,7 +21,11 @@ use serde::Deserialize;
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
-    pub elasticsearch: Elasticsearch,
+    /// Optional when `insight` is set: a config may chart insight series only
+    /// (habit embeds teleplot that way). Elasticsearch panels then fail one
+    /// by one with "no Elasticsearch configured".
+    #[serde(default)]
+    pub elasticsearch: Option<Elasticsearch>,
     #[serde(default = "default_dashboards")]
     pub dashboards: PathBuf,
     /// IANA time zone; the system's if unset.
@@ -93,16 +97,19 @@ impl Config {
     pub fn parse(text: &str, env: impl Fn(&str) -> Option<String>) -> Result<Self, String> {
         let text = interpolate(text, env)?;
         let mut config: Config = crate::yaml::from_str(&text).map_err(|e| e.to_string())?;
-        if config.elasticsearch.url.is_none() && config.elasticsearch.cloud_id.is_none() {
-            return Err("elasticsearch needs a url or a cloud_id".into());
+        match &mut config.elasticsearch {
+            Some(es) if es.url.is_none() && es.cloud_id.is_none() => {
+                return Err("elasticsearch needs a url or a cloud_id".into());
+            }
+            Some(es) => es.url = es.url.take().map(|u| u.trim_end_matches('/').to_string()),
+            None if config.insight.is_none() => {
+                return Err("needs an elasticsearch: or an insight: section".into());
+            }
+            None => {}
         }
         if let Some(tz) = &config.time_zone {
             jiff::tz::TimeZone::get(tz).map_err(|e| format!("time_zone {tz:?}: {e}"))?;
         }
-        config.elasticsearch.url = config
-            .elasticsearch
-            .url
-            .map(|u| u.trim_end_matches('/').to_string());
         Ok(config)
     }
 
@@ -140,12 +147,22 @@ mod tests {
             |name| (name == "KEY").then(|| "c2VjcmV0".to_string()),
         )
         .unwrap();
-        assert_eq!(
-            c.elasticsearch.url.as_deref(),
-            Some("http://localhost:9200")
-        );
-        assert_eq!(c.elasticsearch.api_key.as_deref(), Some("c2VjcmV0"));
+        let es = c.elasticsearch.unwrap();
+        assert_eq!(es.url.as_deref(), Some("http://localhost:9200"));
+        assert_eq!(es.api_key.as_deref(), Some("c2VjcmV0"));
         assert_eq!(c.dashboards, PathBuf::from("dashboards"));
+    }
+
+    #[test]
+    fn insight_alone_is_enough() {
+        let c = Config::parse("insight:\n  url: http://127.0.0.1:4380\n", |_| None).unwrap();
+        assert!(c.elasticsearch.is_none());
+        assert_eq!(c.insight.unwrap().url, "http://127.0.0.1:4380");
+        assert!(
+            Config::parse("time_zone: UTC\n", |_| None)
+                .unwrap_err()
+                .contains("elasticsearch: or an insight:")
+        );
     }
 
     #[test]

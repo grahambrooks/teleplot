@@ -345,6 +345,15 @@ insight:
   url: http://127.0.0.1:3000
 ```
 
+With `insight:` set, `elasticsearch:` may be left out. The config then charts insight
+series only: each Elasticsearch or ES|QL panel fails on its own with "no Elasticsearch
+configured". habit embeds Teleplot this way.
+
+A program can also embed Teleplot itself, through `teleplot::server::serve_on`. Its
+browser client is WASM, which cargo doesn't build for a dependency. Build it with
+`cargo leptos build --release --frontend-only --precompress` from a checkout of the same
+revision, then point the dependent build at it with `TELEPLOT_SITE_DIR=<checkout>/target/site`.
+
 ```yaml
 - id: teams
   data_view: { index: duplication_repo, time_field: changed_at }

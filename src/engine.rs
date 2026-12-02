@@ -69,8 +69,11 @@ impl Engine {
             .or_else(|| time_zone.iana_name().map(String::from))
             .unwrap_or_else(|| "UTC".into());
         let mut engine = Self::with_client(
-            Client::new(&config.elasticsearch)?
-                .with_insight(config.insight.as_ref().map(|i| i.url.as_str())),
+            match &config.elasticsearch {
+                Some(es) => Client::new(es)?,
+                None => Client::without_elasticsearch()?,
+            }
+            .with_insight(config.insight.as_ref().map(|i| i.url.as_str())),
             time_zone,
             time_zone_name,
         );
@@ -806,5 +809,30 @@ mod field_caps_tests {
             .prepare(&dashboard(false), &Request::default(), now, None)
             .await;
         assert!(hits.load(Ordering::SeqCst) > 0);
+    }
+
+    /// habit's embedded teleplot: insight only, no `elasticsearch:` section.
+    #[tokio::test]
+    async fn an_insight_only_config_fails_elasticsearch_searches_one_by_one() {
+        let config = Config::parse("insight:\n  url: http://127.0.0.1:9\n", |_| None).unwrap();
+        let engine = Engine::new(&config).unwrap();
+        engine
+            .prepare(
+                &dashboard(true),
+                &Request::default(),
+                Timestamp::now(),
+                None,
+            )
+            .await
+            .unwrap();
+        let searches = [
+            crate::es::Search::dsl("a", serde_json::json!({})),
+            crate::es::Search::dsl("b", serde_json::json!({})),
+        ];
+        let responses = engine.client.msearch(&searches).await.unwrap();
+        assert_eq!(responses.len(), 2);
+        for r in responses {
+            assert_eq!(r.unwrap_err(), crate::es::NO_ELASTICSEARCH);
+        }
     }
 }

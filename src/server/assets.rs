@@ -1,7 +1,8 @@
 //! The cargo-leptos site directory, compiled into the binary.
 //!
-//! Release builds embed `target/site`; debug builds read it from disk, so
-//! `cargo leptos watch` picks up rebuilt assets without recompiling the server.
+//! Release builds embed `target/site` (or `TELEPLOT_SITE_DIR`, see build.rs);
+//! debug builds read it from disk, so `cargo leptos watch` picks up rebuilt
+//! assets without recompiling the server.
 
 use axum::{
     http::{HeaderMap, StatusCode, Uri, header},
@@ -9,10 +10,8 @@ use axum::{
 };
 use rust_embed::RustEmbed;
 
-#[derive(RustEmbed)]
-#[folder = "target/site/"]
-#[allow_missing = true]
-struct Site;
+// `struct Site`, embedding the site directory build.rs resolved.
+include!(concat!(env!("OUT_DIR"), "/site.rs"));
 
 /// Serves an embedded file. Release builds also embed brotli and gzip
 /// copies (`cargo leptos build --precompress`); the best one the browser
