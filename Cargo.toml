@@ -1,6 +1,6 @@
 [package]
 name = "teleplot"
-version = "2026.11.23"
+version = "2026.12.2"
 edition = "2024"
 rust-version = "1.100.0"
 license = "Apache-2.0"
