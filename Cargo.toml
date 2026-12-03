@@ -2,7 +2,7 @@
 name = "teleplot"
 version = "2026.12.2"
 edition = "2024"
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 license = "Apache-2.0"
 description = "Fast, Grafana-styled dashboards over Elasticsearch that render Kibana exports — one binary"
 repository = "https://github.com/grahambrooks/teleplot"
@@ -61,7 +61,7 @@ reqwest = { version = "0.13", features = ["json"], optional = true }
 [dev-dependencies]
 http-body-util = "0.1"
 insta = { version = "1", features = ["json", "yaml"] }
-jsonschema = { version = "0.63", default-features = false }
+jsonschema = { version = "0.64", default-features = false }
 rand = "0.10"
 rand_chacha = "0.10"
 rand_distr = "0.6"
