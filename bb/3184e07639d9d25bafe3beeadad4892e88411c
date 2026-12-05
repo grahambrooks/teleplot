@@ -1,0 +1,25 @@
+.github/workflows/ci.yml
+  s_6a7400f05901ed::t_051911f146789d 86,96
+Cargo.lock
+  s_6a7400f05901ed::t_21e2a379882773 47,49,62,64,68,70,77,79,81,86,88,92,457,459,1185,1187,1500,1502,1511,1516,1518,1525,1527,1564,1622,1624,1635,1637,1651,1653,1660,1662,2202,2613,2615,2715,2717,2752,2754,2842,2844,4160-4165,4172,4183,4192,4210-4219
+Cargo.toml
+  s_6a7400f05901ed::t_589d9da5f6702c 5,64
+rust-toolchain.toml
+  s_6a7400f05901ed::t_097d36a32b3d01 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bb3184e07639d9d25bafe3beeadad4892e88411c",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
