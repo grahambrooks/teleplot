@@ -1,0 +1,25 @@
+src/query/mod.rs
+  s_6a7400f05901ed::t_81c67ec29ea958 763-765,2390-2393
+src/ui/clock.rs
+  s_6a7400f05901ed::t_4cb65b2b2413ca 34-51,53-72,100-108
+src/ui/dashboard.rs
+  s_6a7400f05901ed::t_971db755c49778 278-280,417-419,422,424-426
+src/ui/timeline.rs
+  s_6a7400f05901ed::t_665e9603ac1308 203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ebb374b457b33180b78af84c782c37bbe0a3b7ed",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
