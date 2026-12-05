@@ -1,0 +1,74 @@
+AGENTS.md
+  h_37b3b27dede911 50,60-63
+README.md
+  h_37b3b27dede911 121-126,154
+dashboards/delivery-overview.yaml
+  h_37b3b27dede911 60-61,63-64,88-89,96,111-112,127-128,142-143,160,296-299,391,436,462-564
+dashboards/metrics.yaml
+  h_37b3b27dede911 1-92
+docs/dashboards.md
+  h_37b3b27dede911 39,49-50,79-81,105-163,606-690
+docs/mcp-plan.md
+  h_37b3b27dede911 191,206
+docs/roadmap.md
+  h_37b3b27dede911 3,7-8,99-104,108-124,129-131,133,135-138,153
+skills/teleplot/SKILL.md
+  h_37b3b27dede911 94-102
+skills/teleplot/references/cookbook.md
+  h_37b3b27dede911 11,25,411-483
+skills/teleplot/references/mcp.md
+  h_37b3b27dede911 40-44
+src/dashboards.rs
+  h_37b3b27dede911 3-6,12-13,15-27,33-38,47-63,72-73,95-100
+src/edit.rs
+  h_37b3b27dede911 438
+src/kibana/legacy.rs
+  h_37b3b27dede911 133-135
+src/kibana/lens.rs
+  h_37b3b27dede911 370-372
+src/kibana/mod.rs
+  h_37b3b27dede911 73
+src/lib.rs
+  h_37b3b27dede911 32-33
+src/lint/mod.rs
+  h_37b3b27dede911 100-139,387-391,509-515,545,679-729
+src/lint/tests.rs
+  h_37b3b27dede911 112-113,128
+src/main.rs
+  h_37b3b27dede911 71-75,162-168,171,331-353,356-372,395,409,411,413,417
+src/mcp.rs
+  h_37b3b27dede911 38-39,213-233,388-394,402-403,416-417,630-656,699-704,752,774,793,803,971,1079
+src/metrics.rs
+  h_37b3b27dede911 1-559
+src/model/mod.rs
+  h_37b3b27dede911 12-13,51-56,60-94,330,359-366,633-682,1263-1295,1299-1333,1519-1523
+src/query/mod.rs
+  h_37b3b27dede911 692-694,696-699,1247-1249,1252
+src/ui/mod.rs
+  h_37b3b27dede911 11
+src/ui/panels.rs
+  h_37b3b27dede911 60-63,131,133-135,280-287,1129-1143,1174,1208
+src/ui/rows.rs
+  h_37b3b27dede911 1-699
+src/ui/uplot.rs
+  h_37b3b27dede911 11,1510-1996
+tests/elasticsearch.rs
+  h_37b3b27dede911 634-644
+tests/mcp.rs
+  h_37b3b27dede911 36-41,167,172,293,303,620-686
+tests/query.rs
+  h_37b3b27dede911 186-189,192-194,227-283
+tests/snapshots/query__native-delivery-overview.snap
+  h_37b3b27dede911 37,43-78,137-172,229-264,294-510,523,875-961,1204-1219,1262-1277,1344-1504,1516-1540,1550-1557,1560,1857-1877,1925-1945,1995-2015,2087-2107,2306-2326,2374-2394,2486,2532,2778-2815,2817-2827,2830,2836-2885,2896
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ce8ea9ef83012893b052170c41de9b67fcbeb0c6",
+  "prompts": {},
+  "humans": {
+    "h_37b3b27dede911": {
+      "author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
