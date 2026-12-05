@@ -1,0 +1,21 @@
+src/ui/timeline.rs
+  s_6a7400f05901ed::t_b18852b86cddb4 1047
+style/main.css
+  s_6a7400f05901ed::t_611e316a3302b7 559-563,595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "55a69b965d7817a887fabde598a0258400af12d9",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
