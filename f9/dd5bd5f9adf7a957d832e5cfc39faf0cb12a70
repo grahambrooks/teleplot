@@ -1,0 +1,43 @@
+scripts/smoke.sh
+  s_6a7400f05901ed::t_690c86cb589404 14-15
+src/engine.rs
+  s_6a7400f05901ed::t_45aedea6a171db 24,110,112,117-121,141-144,146-147,149,234-237,251-266,327,365-369,583,617-639,655
+src/es.rs
+  s_6a7400f05901ed::t_95beb44cd4e058 17,86-94,110-119,121,136-140,145-157,159,208-212,214-215,218,238-255,257,287-298,300,330-331,334,363-369,372,390-391,413,416-454
+src/lib.rs
+  s_6a7400f05901ed::t_8f0fb3d3df303c 37-38,41-43
+src/main.rs
+  s_6a7400f05901ed::t_5d93e6baadd7ad 9-10,136,146-177,225-226,230-243,248,250,274-276,290,295,297,309-317,380,406,408,423,425,429,446,451-452,467
+src/query/mod.rs
+  s_6a7400f05901ed::t_a79efbe950a5d7 806,867
+src/server/api.rs
+  s_6a7400f05901ed::t_c32b87af461445 15,26-37,68-69,108,122,127,137,152,162,177,184,191-192,202,214,226,238
+src/server/mod.rs
+  s_6a7400f05901ed::t_6a4ac10c1468d9 6,35-38,52,80,86,111-121
+src/server/traced.rs
+  s_6a7400f05901ed::t_b1b064707385ab 1-63
+src/spans.rs
+  s_6a7400f05901ed::t_b85dccb0c9584f 1-90
+src/telemetry.rs
+  s_6a7400f05901ed::t_ddeee58bd07b57 1-1059
+tests/mcp.rs
+  s_6a7400f05901ed::t_d8b0aa260b695a 49-52
+tests/server.rs
+  s_6a7400f05901ed::t_99a6be3acae365 14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f9dd5bd5f9adf7a957d832e5cfc39faf0cb12a70",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
