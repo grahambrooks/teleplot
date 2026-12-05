@@ -1,0 +1,19 @@
+.github/workflows/release.yml
+  s_6a7400f05901ed::t_f42d7e934f58dd 21-22,220-224,233-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "abfc1dbb8cbf46a77d1cfa053e4649a28d9ac2eb",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
