@@ -1,0 +1,39 @@
+docs/dashboards.md
+  s_6a7400f05901ed::t_b839c44944071d 39,77,316-338,508-542
+src/kibana/legacy.rs
+  s_6a7400f05901ed::t_3acf504633ceb4 129-133
+src/kibana/lens.rs
+  s_6a7400f05901ed::t_004dc2ee3110a1 369
+src/lint/mod.rs
+  s_6a7400f05901ed::t_edc5e40b4cf996 394-419,464,483-493
+src/lint/tests.rs
+  s_6a7400f05901ed::t_d2932468c5968a 351-405
+src/model/mod.rs
+  s_6a7400f05901ed::t_f11389090b4fec 312-314,345-350,362,368-376,566-580,1149-1160
+src/query/mod.rs
+  s_6a7400f05901ed::t_430eee995cd950 767-778,2345,2353-2375
+src/ui/mod.rs
+  s_6a7400f05901ed::t_b916817ae63568 15
+src/ui/panels.rs
+  s_6a7400f05901ed::t_b64df5a6013188 265-269
+src/ui/timeline.rs
+  s_6a7400f05901ed::t_58a523804738ac 1-453
+style/main.css
+  s_6a7400f05901ed::t_a63041e5fde2fb 559-569
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4bb8f1f02db7337ab0f1abcc14ee4d41951c414",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
